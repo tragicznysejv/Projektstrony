@@ -83,7 +83,7 @@ public class CommentsController : Controller
 
         if(comment == null)
         {
-            return NotFound();
+            return NotFound(); 
         }
         return View(comment);
     }

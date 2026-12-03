@@ -1,5 +1,32 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
+﻿@model BookSystem.Model.Shelf
 @{
+    ViewData["Title"] = "Usuń z półki";
 }
+
+<div class="row justify-content-center mt-5 mb-5">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow-sm" style="background-color: var(--card-bg); border-color: var(--border-beige);">
+            <div class="card-header py-3" style="background-color: var(--nav-beige); border-bottom-color: var(--border-beige);">
+                <h1 class="h4 mb-0" style="color: var(--text-dark);">Potwierdzenie usunięcia</h1>
+            </div>
+            <div class="card-body p-4 text-center">
+                <p class="fs-5 mb-2" style="color: var(--text-dark);">
+                    Czy na pewno chcesz usunąć książkę ze swojej półki?
+                </p>
+                <p class="fw-bold fs-4 mb-4" style="color: var(--text-dark);">
+                    „@Model.Book?.Title”
+                </p>
+
+                <form asp-action="RemoveFromShelf" method="post" class="d-flex justify-content-center gap-3">
+                    <input type="hidden" name="bookId" value="@Model.BookId" />
+                    <button type="submit" class="btn btn-danger px-4">
+                        Tak, usuń
+                    </button>
+                    <a asp-action="Index" class="btn btn-secondary px-4">
+                        Anuluj
+                    </a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

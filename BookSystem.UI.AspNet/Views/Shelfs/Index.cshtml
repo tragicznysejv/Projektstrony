@@ -61,10 +61,7 @@
                                 }
                             </td>
                             <td class="text-end pe-3">
-                                <form asp-action="RemoveFromShelf" method="post" class="d-inline">
-                                    <input type="hidden" name="bookId" value="@item.BookId" />
-                                    <button type="submit" class="btn btn-outline-danger btn-sm">Usuń</button>
-                                </form>
+                                <a asp-action="RemoveFromShelf" asp-route-bookId="@item.BookId" class="btn btn-outline-danger btn-sm">Usuń</a>
                             </td>
                         </tr>
                     }
