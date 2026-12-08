@@ -2,4 +2,5 @@
   <Project Path="BookSystem.Database/BookSystem.Database.csproj" />
   <Project Path="BookSystem.Model/BookSystem.Model.csproj" />
   <Project Path="BookSystem.UI.AspNet/BookSystem.UI.AspNet.csproj" />
+  <Project Path="BookSystem.Tests/BookSystem.Tests.csproj" />
 </Solution>
