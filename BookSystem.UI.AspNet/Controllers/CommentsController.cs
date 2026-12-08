@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Authorization;
 using System.Security.Claims;
 using Microsoft.EntityFrameworkCore;
 using BookSystem.Model;
+using BookSystem.UI.AspNet.Data;
 
 namespace BookSystem.UI.AspNet.Controllers;
 /// <summary>
@@ -43,8 +44,13 @@ public class CommentsController : Controller
     [HttpPost]
     [Authorize]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create(Comment comment)
+    public async Task<IActionResult> Create([Bind("BookId,Title,Description,Rating")] Comment comment)
     {
+        if (!await _context.Books.AnyAsync(b => b.BookId == comment.BookId))
+        {
+            return NotFound();
+        }
+
         comment.UserId = User.FindFirstValue(ClaimTypes.NameIdentifier) ?? string.Empty;
 
         bool alreadyRated = await _context.Comments
@@ -97,7 +103,7 @@ public class CommentsController : Controller
     [HttpPost]
     [Authorize]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(int id, Comment comment)
+    public async Task<IActionResult> Edit(int id, [Bind("CommentId,BookId,Title,Description,Rating")] Comment comment)
     {
         if(id != comment.CommentId)
         {
@@ -130,5 +136,35 @@ public class CommentsController : Controller
             return RedirectToAction("Details", "Books", new { id = existingComment.BookId });
         }
         return View(comment);
+    }
+
+    /// <summary>
+    /// Usuwa recenzję. Dostępne dla autora recenzji oraz administratora (moderacja).
+    /// </summary>
+    /// <param name="id">Unikalny identyfikator usuwanej recenzji.</param>
+    /// <returns>Przekierowanie do szczegółów książki, 404 gdy recenzja nie istnieje lub 403 gdy brak uprawnień.</returns>
+    [HttpPost]
+    [Authorize]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Delete(int id)
+    {
+        var comment = await _context.Comments.FindAsync(id);
+        if (comment == null)
+        {
+            return NotFound();
+        }
+
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        if (comment.UserId != userId && !User.IsInRole(AppRoles.Admin))
+        {
+            return Forbid();
+        }
+
+        var bookId = comment.BookId;
+        _context.Comments.Remove(comment);
+        await _context.SaveChangesAsync();
+
+        TempData["Success"] = "Recenzja została usunięta.";
+        return RedirectToAction("Details", "Books", new { id = bookId });
     }
 }

@@ -32,4 +32,26 @@ public class HomeController : Controller
             .ToListAsync();
         return View(recentBooks);
     }
+
+    /// <summary>
+    /// Wyświetla stronę polityki prywatności.
+    /// </summary>
+    /// <returns>Widok polityki prywatności.</returns>
+    public IActionResult Privacy()
+    {
+        return View();
+    }
+
+    /// <summary>
+    /// Wyświetla stronę błędu aplikacji (używana przez UseExceptionHandler w środowisku produkcyjnym).
+    /// </summary>
+    /// <returns>Widok błędu z identyfikatorem żądania.</returns>
+    [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
+    public IActionResult Error()
+    {
+        return View(new ErrorViewModel
+        {
+            RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier
+        });
+    }
 }

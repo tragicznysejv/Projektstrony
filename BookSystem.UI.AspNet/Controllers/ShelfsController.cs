@@ -56,6 +56,11 @@ public class ShelfsController : Controller
             return Unauthorized();
         }
 
+        if (!await _context.Books.AnyAsync(b => b.BookId == bookId))
+        {
+            return NotFound();
+        }
+
         var existingShelf = await _context.Shelfs
             .FirstOrDefaultAsync(s => s.UserId == userId && s.BookId == bookId);
 

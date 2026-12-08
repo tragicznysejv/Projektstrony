@@ -1,6 +1,7 @@
 ﻿using BookSystem.Database;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using System.Security.Claims;
 
 namespace BookSystem.UI.AspNet.Controllers;
 /// <summary>
@@ -52,11 +53,20 @@ public class BooksController : Controller
         var book = await _context.Books
             .Include(b => b.Author)
             .Include(b => b.Comments)
+                .ThenInclude(c => c.User)
             .FirstOrDefaultAsync(b => b.BookId == id);
 
         if(book == null)
         {
             return NotFound();
+        }
+
+        // Aktualny stan półki zalogowanego użytkownika - formularz w widoku pokazuje zapisany status i ulubione.
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        if (userId != null)
+        {
+            ViewBag.CurrentShelf = await _context.Shelfs
+                .FirstOrDefaultAsync(s => s.UserId == userId && s.BookId == book.BookId);
         }
 
         return View(book);

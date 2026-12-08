@@ -84,11 +84,6 @@ namespace BookSystem.Database
             builder.Entity<Comment>()
                 .HasIndex(c => new { c.UserId, c.BookId })
                 .IsUnique();
-
-            // Jedna książka może wystąpić na półce danego użytkownika tylko raz.
-            builder.Entity<Shelf>()
-                .HasIndex(s => new { s.UserId, s.BookId })
-                .IsUnique();
         }
     }
 }
