@@ -1,0 +1,7 @@
+apiRules:
+- exclude:
+    uidRegex: ^BookSystem\.Database\.Migrations
+    type: Namespace
+- exclude:
+    uidRegex: ^AspNetCoreGeneratedDocument
+    type: Namespace
